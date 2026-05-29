@@ -1,23 +1,49 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.1;netstandard2.0</TargetFrameworks>
-    <AssemblyName>M3USharp</AssemblyName>
-    <RootNamespace>M3USharp</RootNamespace>
-    <LangVersion>14</LangVersion>
-    <Nullable>enable</Nullable>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Authors>Frederik Riboe Olsen</Authors>
-    <Company />
-    <PackageTags>m3u m3u8 hls</PackageTags>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
-    <RepositoryUrl>https://github.com/Riboe/M3USharp</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/Riboe/M3USharp</PackageProjectUrl>
-    <Description>A simple library for reading .m3u and .m3u8 files.</Description>
-    <Version>0.0.2</Version>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageVersion>0.1.0</PackageVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.1;netstandard2.0</TargetFrameworks>
+    <LangVersion>14</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>NU5105</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackOnBuild>true</PackOnBuild>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyName>M3USharper</AssemblyName>
+    <RootNamespace>M3USharper</RootNamespace>
+    <Authors>Frederik Riboe Olsen,riina</Authors>
+    <Owners>collectioneering,riina</Owners>
+    <Description>A simple library for reading .m3u and .m3u8 files. Forked from M3USharp.</Description>
+    <Copyright>Copyright 2019 Riboe, Copyright ©2026 riina</Copyright>
+    <PackageProjectUrl>https://github.com/collectioneering/M3USharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/collectioneering/M3USharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>m3u m3u8 hls</PackageTags>
+    <Company>collectioneering</Company>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>

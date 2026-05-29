@@ -1,4 +1,4 @@
-namespace M3USharp.Tests;
+namespace M3USharper.Tests;
 
 public class HexConversion_Tests
 {

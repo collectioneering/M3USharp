@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace M3USharp;
+namespace M3USharper;
 
 /// <summary>
 /// Provides M3U reading functionality.

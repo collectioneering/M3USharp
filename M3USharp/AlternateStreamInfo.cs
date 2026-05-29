@@ -1,4 +1,4 @@
-﻿namespace M3USharp;
+﻿namespace M3USharper;
 
 /// <summary>
 /// Stores information about Media Playlists containing alternative Renditions.

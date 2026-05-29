@@ -1,6 +1,6 @@
 using System;
 
-namespace M3USharp;
+namespace M3USharper;
 
 /// <summary>
 /// Hex conversion utility, in lieu of Convert.FromHexString

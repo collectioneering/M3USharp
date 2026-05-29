@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace M3USharp;
+namespace M3USharper;
 
 /// <summary>
 /// Represents an M3U container.
