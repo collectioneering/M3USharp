@@ -1,16 +1,47 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace M3USharp;
 
-namespace M3USharp
+/// <summary>
+/// Stream info.
+/// </summary>
+public class StreamInfo
 {
-    public class StreamInfo
-    {
-        public string Path { get; internal set; }
-        public long Bandwidth { get; internal set; }
-        public string Name { get; internal set; }
-        public string Codecs { get; internal set; }
-        public int ResolutionWidth { get; internal set; }
-        public int ResolutionHeight { get; internal set; }
-    }
+    /// <summary>
+    /// Path.
+    /// </summary>
+    public string Path { get; internal set; } = "";
+
+    /// <summary>
+    /// Bandwidth.
+    /// </summary>
+    public long Bandwidth { get; internal set; }
+
+    /// <summary>
+    /// Average bandwidth.
+    /// </summary>
+    public long AverageBandwidth { get; internal set; }
+
+    /// <summary>
+    /// Name.
+    /// </summary>
+    public string? Name { get; internal set; }
+
+    /// <summary>
+    /// Codecs.
+    /// </summary>
+    public string? Codecs { get; internal set; }
+
+    /// <summary>
+    /// Resolution width.
+    /// </summary>
+    public int ResolutionWidth { get; internal set; }
+
+    /// <summary>
+    /// Resolution height.
+    /// </summary>
+    public int ResolutionHeight { get; internal set; }
+
+    /// <summary>
+    /// Audio group, when part of a parent stream with independent audio stream.
+    /// </summary>
+    public string? Audio { get; internal set; }
 }
