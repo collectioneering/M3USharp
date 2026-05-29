@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="M3USharp/M3USharp.csproj" />
+  <Project Path="M3USharp.Tests/M3USharp.Tests.csproj" />
+</Solution>
