@@ -1,19 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFrameworks>netstandard2.1;netstandard2.0</TargetFrameworks>
     <AssemblyName>M3USharp</AssemblyName>
     <RootNamespace>M3USharp</RootNamespace>
-    <LangVersion>8</LangVersion>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Authors>Frederik Riboe Olsen</Authors>
     <Company />
     <PackageTags>m3u m3u8 hls</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageReleaseNotes>Initial release.</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/Riboe/M3USharp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/Riboe/M3USharp</PackageProjectUrl>
     <Description>A simple library for reading .m3u and .m3u8 files.</Description>
-    <Version>0.0.1</Version>
+    <Version>0.0.2</Version>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 
