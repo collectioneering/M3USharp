@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\M3UParser\M3USharp.csproj" />
+    <ProjectReference Include="..\M3USharp\M3USharp.csproj" />
   </ItemGroup>
 
 </Project>
