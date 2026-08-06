@@ -37,6 +37,11 @@ public class M3UFile
     public bool HasIndependentSegments { get; set; }
 
     /// <summary>
+    /// URI value for EXT-X-MAP.
+    /// </summary>
+    public string? XMapUri { get; set; }
+
+    /// <summary>
     /// Available streams.
     /// </summary>
     public IReadOnlyList<StreamInfo> Streams => _streams;

@@ -23,6 +23,7 @@ public static class M3UReader
     private const string TAG_INDEPENDENT_SEGMENTS = "#EXT-X-INDEPENDENT-SEGMENTS";
     private const string TAG_MEDIA_SEQUENCE = "#EXT-X-MEDIA-SEQUENCE:";
     private const string TAG_MEDIA = "#EXT-X-MEDIA:";
+    private const string TAG_X_MAP = "#EXT-X-MAP:";
     private const string STREAM_INF_BANDWIDTH = "BANDWIDTH";
     private const string STREAM_INF_AVERAGE_BANDWIDTH = "AVERAGE-BANDWIDTH";
     private const string STREAM_INF_NAME = "NAME";
@@ -36,11 +37,12 @@ public static class M3UReader
     private const string ALTERNATE_STREAM_INF_GROUP_ID = "GROUP-ID";
     private const string ALTERNATE_STREAM_INF_DEFAULT = "DEFAULT";
     private const string ALTERNATE_STREAM_INF_AUTOSELECT = "AUTOSELECT";
+    private const string X_MAP_URI = "URI";
     private const string ENCRYPTION_INF_METHOD = "METHOD";
     private const string ENCRYPTION_INF_KEYFORMAT = "KEYFORMAT";
     private const string ENCRYPTION_INF_URI = "URI";
     private const string ENCRYPTION_INF_IV = "IV";
-    private static readonly string[] Tags = [TAG_VERSION, TAG_STREAM_INFO, TAG_KEY, TAG_INDEPENDENT_SEGMENTS, TAG_MEDIA_SEQUENCE, TAG_MEDIA];
+    private static readonly string[] Tags = [TAG_VERSION, TAG_STREAM_INFO, TAG_KEY, TAG_INDEPENDENT_SEGMENTS, TAG_MEDIA_SEQUENCE, TAG_MEDIA, TAG_X_MAP];
 
     /// <summary>
     /// Parses M3U content.
@@ -196,6 +198,22 @@ public static class M3UReader
         }
     }
 
+    private static void ParseXMap(M3UFile file, string tag, string line)
+    {
+        try
+        {
+            ParseKvsToDictionary(tag, line, TmpDict);
+            if (TmpDict.TryGetValue(X_MAP_URI, out string? uri))
+            {
+                file.XMapUri = uri;
+            }
+        }
+        finally
+        {
+            TmpDict.Clear();
+        }
+    }
+
     private static void ParseKey(M3UFile file, string tag, string line)
     {
         string? keyFormat = null;
@@ -301,6 +319,9 @@ public static class M3UReader
                 break;
             case TAG_MEDIA:
                 ParseAlternateStreamInfo(file, tag, line);
+                break;
+            case TAG_X_MAP:
+                ParseXMap(file, tag, line);
                 break;
             case TAG_MEDIA_SEQUENCE:
 #if NETSTANDARD2_1_OR_GREATER
